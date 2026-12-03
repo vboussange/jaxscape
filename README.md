@@ -17,7 +17,7 @@ JAXScape is a minimal JAX library for connectivity modelling at scale. It provid
 - differentiable raster-to-graph and graph-to-raster mappings
 - moving-window utilities for connectivity analyses of large rasters
 
-JAXScape runs on CPUs, GPUs and TPUs through JAX. Its computations are differentiable, for sensitivity analysis and optimization, and it implements its own linear solvers and differentiation rules where JAX provides none.
+You may want to have a look at [ilg-toolkit](https://github.com/vboussange/ilg-toolkit) for **inverse landscape genetics**, i.e. inferring landscape permeability from geolocated molecular data. 
 
 ## Why JAXScape?
 
@@ -39,8 +39,8 @@ JAXScape runs on CPUs, GPUs and TPUs through JAX. Its computations are different
 | **Smallest speed-up of JAXScape over another package** | 1.2x over skimage.graph.MCP | 21x over Circuitscape.jl | 2.3x over ConScape.jl | 1.1x over Graphab | 4.0x over Omniscape.jl |
 
 Speed-up: the smallest speed-up of JAXScape on one GPU over another package in the benchmark of JAXScape, that is, the warm runtime of the package divided by that of JAXScape, each in its fastest setting. See [benchmark section in the documentation](https://vboussange.github.io/jaxscape/benchmark/) for details.
-
-[ilg-toolkit](https://github.com/vboussange/ilg-toolkit) builds on JAXScape for **inverse landscape genetics**, the inference of landscape permeability from geolocated molecular data. It works with the JAX scientific machine learning ecosystem, including [Equinox](https://github.com/patrick-kidger/equinox) and [Flax](https://github.com/google/flax), whose layers can be used to build neural networks that map landscape features to permeability. [ResistanceGA](https://github.com/wpeterman/ResistanceGA) (genetic algorithm) and [radish](https://github.com/nspope/radish) (gradient-based optimization) address the same problem.
+To reproduce the benchmark, follow the instructions in
+[`benchmark/README.md`](benchmark/README.md).
 
 ## Installation
 
@@ -136,15 +136,6 @@ The documentation is at [https://vboussange.github.io/jaxscape](https://vboussan
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Benchmarking
-
-JAXScape includes a benchmark workspace that profiles JAXScape's own
-implementations and compares them with other landscape connectivity software.
-The [benchmark page](https://vboussange.github.io/jaxscape/benchmark/) of the
-documentation describes the questions and publishes the results. To reproduce the
-benchmark or run it on your own CPU or GPU, follow the instructions in
-[`benchmark/README.md`](benchmark/README.md).
 
 ## License
 
